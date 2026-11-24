@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: todolist-api
+  namespace: todolist
+  labels:
+    app: todolist
+    tier: api
+spec:
+  type: LoadBalancer
+  selector:
+    app: todolist
+    tier: api
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

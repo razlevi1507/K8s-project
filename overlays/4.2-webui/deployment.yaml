@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todolist-nuxt
+  namespace: todolist
+  labels:
+    app: todolist
+    tier: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todolist
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        app: todolist
+        tier: frontend
+    spec:
+      containers:
+        - name: todolist-nuxt
+          image: ghcr.io/razlevi1507/todolist-nuxt:1.0
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: todolist-nuxt-config
